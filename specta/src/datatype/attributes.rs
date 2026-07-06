@@ -168,6 +168,14 @@ impl Hash for Attributes {
     }
 }
 
+struct DynAttributeDebug<'a>(&'a dyn DynAttributeValue);
+
+impl fmt::Debug for DynAttributeDebug<'_> {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        self.0.fmt_dyn(f)
+    }
+}
+
 impl fmt::Debug for Attributes {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         let mut entries = self.0.iter().collect::<Vec<_>>();
@@ -175,7 +183,7 @@ impl fmt::Debug for Attributes {
 
         let mut map = f.debug_map();
         for (key, value) in entries {
-            map.entry(key, &fmt::from_fn(|f| value.fmt_dyn(f)));
+            map.entry(key, &DynAttributeDebug(value.as_ref()));
         }
         map.finish()
     }

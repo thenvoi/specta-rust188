@@ -801,7 +801,7 @@ struct SplitGeneratedTypes {
 struct TypeIdentity {
     name: String,
     module_path: String,
-    file: &'static str,
+    file: String,
     line: u32,
     column: u32,
 }
@@ -812,7 +812,7 @@ impl TypeIdentity {
         Self {
             name: ty.name.to_string(),
             module_path: ty.module_path.to_string(),
-            file: location.file(),
+            file: location.file().to_owned(),
             line: location.line(),
             column: location.column(),
         }
